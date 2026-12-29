@@ -1,0 +1,55 @@
+.ds-scrim-in,
+.ds-scrim-out,
+.ds-sheet-in,
+.ds-sheet-out {
+  animation-duration: var(--motion-duration-base);
+  animation-timing-function: var(--motion-ease-standard);
+  animation-fill-mode: both;
+}
+
+.ds-scrim-in {
+  animation-name: ds-scrim-in;
+}
+
+.ds-scrim-out,
+.ds-sheet-out {
+  animation-duration: var(--motion-duration-fast);
+  animation-timing-function: var(--motion-ease-exit);
+}
+
+.ds-scrim-out {
+  animation-name: ds-scrim-out;
+}
+
+.ds-sheet-in {
+  animation-name: ds-sheet-in;
+}
+
+.ds-sheet-out {
+  animation-name: ds-sheet-out;
+}
+
+@keyframes ds-scrim-in {
+  from { opacity: 0; }
+}
+
+@keyframes ds-scrim-out {
+  to { opacity: 0; }
+}
+
+@keyframes ds-sheet-in {
+  from { transform: translateY(100%); }
+}
+
+@keyframes ds-sheet-out {
+  to { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-scrim-in,
+  .ds-scrim-out,
+  .ds-sheet-in,
+  .ds-sheet-out {
+    animation: ds-fade-in var(--motion-duration-fast) var(--motion-ease-standard) both;
+  }
+}

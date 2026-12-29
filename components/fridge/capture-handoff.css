@@ -1,0 +1,27 @@
+.ds-capture-out {
+  animation: ds-capture-out var(--motion-duration-exit) var(--motion-ease-in) both;
+}
+
+.ds-capture-in {
+  animation: ds-capture-in var(--motion-duration-enter) var(--motion-ease-out) both;
+}
+
+@keyframes ds-capture-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ds-capture-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-stack-sm));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-capture-out,
+  .ds-capture-in {
+    animation: none;
+  }
+}

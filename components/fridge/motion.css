@@ -1,0 +1,419 @@
+.fridge-tabs [aria-selected="true"] > span:last-child {
+  view-transition-name: fridge-tab-indicator;
+}
+
+.screen-header[data-scrolled="true"] {
+  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
+}
+
+.ds-fade-in {
+  animation: ds-fade-in var(--motion-duration-base) var(--motion-ease-standard) both;
+}
+
+.ds-crossfade {
+  animation: ds-fade-in var(--motion-duration-fast) var(--motion-ease-standard) both;
+}
+
+.ds-message-in {
+  animation: ds-message-in var(--motion-duration-fast) var(--motion-ease-standard) both;
+}
+
+.ds-pill-in {
+  animation: ds-fade-in var(--motion-duration-fast) var(--motion-ease-standard) both;
+}
+
+.ds-pill-out {
+  animation: ds-fade-out var(--motion-duration-fast) var(--motion-ease-exit) both;
+}
+
+.ds-card-in {
+  animation: ds-card-in var(--motion-duration-base) var(--motion-ease-standard) both;
+}
+
+.ds-card-to-tab {
+  transform-origin: center center;
+  animation: ds-card-to-tab var(--motion-duration-slow) var(--motion-ease-standard) forwards;
+}
+
+.ds-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: ds-collapse var(--motion-duration-fast) var(--motion-ease-exit) forwards;
+}
+
+.ds-collapse > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ds-dialog {
+  animation: ds-dialog-in var(--motion-duration-fast) var(--motion-ease-standard) both;
+}
+
+.ds-dialog[data-phase="out"] {
+  animation: ds-fade-out var(--motion-duration-fast) var(--motion-ease-exit) both;
+}
+
+.ds-skeleton {
+  background-image: linear-gradient(90deg, var(--color-background-muted), var(--color-background-subtle), var(--color-background-muted));
+  background-size: 200% 100%;
+  animation: ds-shimmer var(--motion-duration-slow) linear infinite;
+}
+
+@keyframes ds-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes ds-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes ds-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-stack-sm));
+  }
+}
+
+@keyframes ds-card-in {
+  from { transform: scale(0.96); }
+}
+
+@keyframes ds-card-to-tab {
+  to { transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-scale)); }
+}
+
+@keyframes ds-collapse {
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes ds-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes ds-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@keyframes ds-push-in {
+  from { transform: translateX(100%); }
+}
+
+@keyframes ds-push-out {
+  to {
+    transform: translateX(-30%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes ds-pop-in {
+  from {
+    transform: translateX(-30%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes ds-pop-out {
+  to { transform: translateX(100%); }
+}
+
+@keyframes ds-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--space-stack-lg));
+  }
+}
+
+@keyframes ds-step-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--space-stack-lg) * -1));
+  }
+}
+
+@keyframes ds-step-back-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--space-stack-lg) * -1));
+  }
+}
+
+@keyframes ds-step-back-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--space-stack-lg));
+  }
+}
+
+@keyframes ds-step-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-stack-lg));
+  }
+}
+
+@keyframes ds-step-rise-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--space-stack-lg) * -1));
+  }
+}
+
+@keyframes ds-step-rise-back-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--space-stack-lg) * -1));
+  }
+}
+
+@keyframes ds-step-rise-back-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--space-stack-lg));
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+html[data-sliding] .screen-header,
+html[data-sliding] .screen-main {
+  pointer-events: none;
+}
+
+html[data-nav]:not([data-nav="fridge-tab"]):not([data-nav="step"]):not([data-nav="step-back"]) :is(.screen-header, .screen-main, .fridge-pane),
+html[data-nav]:not([data-nav="fridge-tab"]) .fridge-tabs [aria-selected="true"] > span:last-child {
+  view-transition-name: none !important;
+}
+
+html[data-nav^="tab-"]::view-transition-old(root),
+html[data-nav^="tab-"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: var(--motion-duration-base);
+  animation-timing-function: var(--motion-ease-standard);
+  animation-fill-mode: both;
+}
+
+html[data-nav="tab-forward"]::view-transition-old(root) {
+  animation-name: ds-tab-out-left;
+}
+
+html[data-nav="tab-forward"]::view-transition-new(root) {
+  animation-name: ds-tab-in-right;
+}
+
+html[data-nav="tab-back"]::view-transition-old(root) {
+  animation-name: ds-tab-out-right;
+}
+
+html[data-nav="tab-back"]::view-transition-new(root) {
+  animation-name: ds-tab-in-left;
+}
+
+html[data-nav^="tab-"]::view-transition-group(tab-bar),
+html[data-nav^="tab-"]::view-transition-new(tab-bar),
+html[data-nav="fade-fast"]::view-transition-group(tab-bar),
+html[data-nav="fade-fast"]::view-transition-new(tab-bar) {
+  animation: none;
+}
+
+html[data-nav^="tab-"]::view-transition-old(tab-bar),
+html[data-nav="fade-fast"]::view-transition-old(tab-bar) {
+  display: none;
+}
+
+html[data-nav="fade-fast"]::view-transition-old(root),
+html[data-nav="fade-fast"]::view-transition-new(root) {
+  animation-duration: var(--motion-duration-fast);
+  animation-timing-function: var(--motion-ease-standard);
+}
+
+@keyframes ds-tab-in-right {
+  from { transform: translateX(100%); }
+}
+
+@keyframes ds-tab-in-left {
+  from { transform: translateX(-100%); }
+}
+
+@keyframes ds-tab-out-left {
+  to {
+    transform: translateX(-100%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes ds-tab-out-right {
+  to {
+    transform: translateX(100%);
+    opacity: 0.6;
+  }
+}
+
+html[data-nav="fridge-tab"]::view-transition-old(root),
+html[data-nav="fridge-tab"]::view-transition-new(root),
+html[data-nav="step"]::view-transition-old(root),
+html[data-nav="step"]::view-transition-new(root),
+html[data-nav="step-back"]::view-transition-old(root),
+html[data-nav="step-back"]::view-transition-new(root) {
+  animation: none;
+}
+
+html[data-nav="fridge-tab"]::view-transition-old(screen-header),
+html[data-nav="fridge-tab"]::view-transition-new(screen-header),
+html[data-nav="step"]::view-transition-old(signup-header),
+html[data-nav="step"]::view-transition-new(signup-header),
+html[data-nav="step"]::view-transition-old(signup-footer),
+html[data-nav="step"]::view-transition-new(signup-footer),
+html[data-nav="step-back"]::view-transition-old(signup-header),
+html[data-nav="step-back"]::view-transition-new(signup-header),
+html[data-nav="step-back"]::view-transition-old(signup-footer),
+html[data-nav="step-back"]::view-transition-new(signup-footer) {
+  animation: none;
+}
+
+html[data-nav="fridge-tab"]::view-transition-old(fridge-pane) {
+  animation: ds-fade-out var(--motion-duration-fast) var(--motion-ease-exit) both;
+}
+
+html[data-nav="fridge-tab"]::view-transition-new(fridge-pane) {
+  animation: ds-fade-in var(--motion-duration-fast) var(--motion-ease-standard) both;
+}
+
+html[data-nav="push"]::view-transition-old(root) {
+  animation: ds-push-out var(--motion-duration-base) var(--motion-ease-standard) both;
+}
+
+html[data-nav="push"]::view-transition-new(root) {
+  animation: ds-push-in var(--motion-duration-base) var(--motion-ease-standard) both;
+}
+
+html[data-nav="pop"]::view-transition-old(root) {
+  animation: ds-pop-out var(--motion-duration-base) var(--motion-ease-exit) both;
+}
+
+html[data-nav="pop"]::view-transition-new(root) {
+  animation: ds-pop-in var(--motion-duration-base) var(--motion-ease-exit) both;
+}
+
+html[data-nav="push"]::view-transition-old(tab-bar),
+html[data-nav="push"]::view-transition-new(tab-bar),
+html[data-nav="pop"]::view-transition-old(tab-bar),
+html[data-nav="pop"]::view-transition-new(tab-bar) {
+  display: none;
+}
+
+html[data-nav="section"]::view-transition-old(root),
+html[data-nav="section"]::view-transition-new(root),
+html[data-nav="section"]::view-transition-new(app-sidebar),
+html[data-nav="section"]::view-transition-new(app-topbar) {
+  animation: none;
+}
+
+html[data-nav="section"]::view-transition-old(app-sidebar),
+html[data-nav="section"]::view-transition-old(app-topbar) {
+  display: none;
+}
+
+html[data-nav="section"]::view-transition-old(app-content),
+html[data-nav="section"]::view-transition-new(app-content) {
+  mix-blend-mode: normal;
+}
+
+html[data-nav="section"]::view-transition-old(app-content) {
+  animation: ds-fade-out var(--motion-duration-fast) var(--motion-ease-exit) both;
+}
+
+html[data-nav="section"]::view-transition-new(app-content) {
+  animation: ds-fade-in var(--motion-duration-fast) var(--motion-ease-standard) both;
+}
+
+html[data-nav="fade"]::view-transition-old(root),
+html[data-nav="fade"]::view-transition-new(root) {
+  animation-duration: var(--motion-duration-base);
+  animation-timing-function: var(--motion-ease-standard);
+}
+
+html[data-nav="root"]::view-transition-old(root),
+html[data-nav="root"]::view-transition-new(root) {
+  animation-duration: var(--motion-duration-slow);
+  animation-timing-function: var(--motion-ease-standard);
+}
+
+html[data-nav="step"]::view-transition-old(signup-question) {
+  animation: ds-step-out var(--motion-duration-base) var(--motion-ease-exit) both;
+}
+
+html[data-nav="step"]::view-transition-new(signup-question) {
+  animation: ds-step-in var(--motion-duration-base) var(--motion-ease-standard) both;
+}
+
+html[data-nav="step-back"]::view-transition-old(signup-question) {
+  animation: ds-step-back-out var(--motion-duration-base) var(--motion-ease-exit) both;
+}
+
+html[data-nav="step-back"]::view-transition-new(signup-question) {
+  animation: ds-step-back-in var(--motion-duration-base) var(--motion-ease-standard) both;
+}
+
+html[data-layout="desktop"][data-nav="step"]::view-transition-old(signup-question),
+html[data-layout="wide"][data-nav="step"]::view-transition-old(signup-question) {
+  animation: ds-step-rise-out var(--motion-duration-base) var(--motion-ease-exit) both;
+}
+
+html[data-layout="desktop"][data-nav="step"]::view-transition-new(signup-question),
+html[data-layout="wide"][data-nav="step"]::view-transition-new(signup-question) {
+  animation: ds-step-rise-in var(--motion-duration-base) var(--motion-ease-standard) both;
+}
+
+html[data-layout="desktop"][data-nav="step-back"]::view-transition-old(signup-question),
+html[data-layout="wide"][data-nav="step-back"]::view-transition-old(signup-question) {
+  animation: ds-step-rise-back-out var(--motion-duration-base) var(--motion-ease-exit) both;
+}
+
+html[data-layout="desktop"][data-nav="step-back"]::view-transition-new(signup-question),
+html[data-layout="wide"][data-nav="step-back"]::view-transition-new(signup-question) {
+  animation: ds-step-rise-back-in var(--motion-duration-base) var(--motion-ease-standard) both;
+}
+
+::view-transition-group(fridge-tab-indicator),
+::view-transition-group(signup-progress) {
+  animation-duration: var(--motion-duration-base);
+  animation-timing-function: var(--motion-ease-standard);
+}
+
+html[data-nav="step"]::view-transition-group(signup-progress),
+html[data-nav="step-back"]::view-transition-group(signup-progress) {
+  animation-duration: var(--motion-duration-slow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-fade-in,
+  .ds-crossfade,
+  .ds-message-in,
+  .ds-pill-in,
+  .ds-pill-out,
+  .ds-card-in,
+  .ds-card-to-tab,
+  .ds-collapse,
+  .ds-dialog,
+  .ds-dialog[data-phase="out"],
+  .ds-skeleton {
+    animation: none;
+  }
+
+  html::view-transition-old(*),
+  html::view-transition-new(*) {
+    animation-name: ds-fade-in;
+    animation-duration: var(--motion-duration-fast);
+    animation-timing-function: var(--motion-ease-standard);
+  }
+}

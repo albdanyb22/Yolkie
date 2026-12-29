@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../components/fridge/motion.css";
+
+:root {
+  --motion-duration-enter: 220ms;
+  --motion-duration-exit: 160ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --motion-duration-celebrate: 1400ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 250ms;
+  --motion-duration-slow: 300ms;
+  --motion-duration-count: 600ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --keyboard-inset: 0px;
+  --vv-height: 100dvh;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
